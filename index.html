@@ -131,7 +131,7 @@ img{display:block;max-width:100%}
 .social-row a:active{opacity:.8}
 /* not linked yet: same look, no link affordance (default cursor, no fill on hover) */
 .social-row .soc{cursor:default}
-/* narrower screens: five icon-only tiles (names stay available to screen readers) */
+/* narrower screens: six icon-only tiles (names stay available to screen readers) */
 @media (max-width:1023px){
   .social-row a>span,.social-row .soc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .social-row a,.social-row .soc{justify-content:center;padding:0;width:56px;min-height:52px}
@@ -335,14 +335,15 @@ const CONFIG = {
   /* ---------- 1. SOCIAL LINKS ----------------------------------------
      Paste each full profile link between the quotes. Every social icon and
      link on the site (hero row, Work With Me, footer, search data) reads
-     from here. All five icons always show; each becomes clickable (new tab)
+     from here. All six icons always show; each becomes clickable (new tab)
      once its URL is a real profile on that platform. Empty = not a link. */
   socials: {
-    kick: "",        // e.g. https://kick.com/your-channel
-    youtube: "",     // e.g. https://www.youtube.com/@your-handle
-    instagram: "",   // e.g. https://www.instagram.com/your-handle
-    x: "",           // e.g. https://x.com/your-handle
-    tiktok: ""       // e.g. https://www.tiktok.com/@your-handle
+    kick: "https://kick.com/z4in-irl",
+    twitch: "https://www.twitch.tv/z4in_irl",
+    youtube: "https://www.youtube.com/@thez4in",
+    instagram: "https://www.instagram.com/z4in.irl/",
+    x: "https://x.com/z4in_irl",
+    tiktok: "https://www.tiktok.com/@z4in.irl"
   },
 
   /* ---------- 2. WORK WITH ME VIDEOS ---------------------------------
@@ -390,16 +391,16 @@ const CONFIG = {
   const isUrl = v => typeof v === "string" && /^https?:\/\/\S+$/i.test(v.trim());
   const isHttps = v => typeof v === "string" && /^https:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(v.trim());
   // a real profile: https, on that platform, with a path beyond the homepage
-  const PROFILE_HOSTS = { kick: /(^|\.)kick\.com$/i, youtube: /(^|\.)youtube\.com$/i, instagram: /(^|\.)instagram\.com$/i, x: /(^|\.)(x|twitter)\.com$/i, tiktok: /(^|\.)tiktok\.com$/i };
+  const PROFILE_HOSTS = { kick: /(^|\.)kick\.com$/i, twitch: /(^|\.)twitch\.tv$/i, youtube: /(^|\.)youtube\.com$/i, instagram: /(^|\.)instagram\.com$/i, x: /(^|\.)(x|twitter)\.com$/i, tiktok: /(^|\.)tiktok\.com$/i };
   const isProfile = (k, v) => {
     if (!isHttps(v)) return false;
     try { const u = new URL(v.trim()); return PROFILE_HOSTS[k].test(u.hostname) && u.pathname.replace(/\/+$/, "").length > 1; }
     catch { return false; }
   };
   const isEmail = v => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
-  const PLATFORM = { youtube: "YouTube", kick: "Kick", instagram: "Instagram", x: "X", tiktok: "TikTok" };
-  const SOCIALS = [["kick","Kick"],["youtube","YouTube"],["instagram","Instagram"],["x","X"],["tiktok","TikTok"]];
-  const VIDEO_HOSTS = { youtube: /(^|\.)(youtube\.com|youtu\.be)$/i, kick: /(^|\.)kick\.com$/i, instagram: /(^|\.)instagram\.com$/i, x: /(^|\.)(x|twitter)\.com$/i, tiktok: /(^|\.)tiktok\.com$/i };
+  const PLATFORM = { youtube: "YouTube", kick: "Kick", twitch: "Twitch", instagram: "Instagram", x: "X", tiktok: "TikTok" };
+  const SOCIALS = [["kick","Kick"],["twitch","Twitch"],["youtube","YouTube"],["instagram","Instagram"],["x","X"],["tiktok","TikTok"]];
+  const VIDEO_HOSTS = { youtube: /(^|\.)(youtube\.com|youtu\.be)$/i, kick: /(^|\.)kick\.com$/i, twitch: /(^|\.)twitch\.tv$/i, instagram: /(^|\.)instagram\.com$/i, x: /(^|\.)(x|twitter)\.com$/i, tiktok: /(^|\.)tiktok\.com$/i };
   const detectPlatform = url => { try { const h = new URL(url).hostname; return Object.keys(VIDEO_HOSTS).find(k => VIDEO_HOSTS[k].test(h)) || ""; } catch { return ""; } };
   const youtubeId = url => { try {
     const u = new URL(url);
@@ -414,7 +415,7 @@ const CONFIG = {
 
   /* metadata: canonical, Open Graph, Twitter card and JSON-LD are static in <head>.
      Social profiles added to CONFIG.socials are appended to the Person's sameAs here. */
-  const sameAs = ["instagram", "youtube", "kick", "x", "tiktok"].filter(k => isProfile(k, CONFIG.socials[k])).map(k => CONFIG.socials[k].trim());
+  const sameAs = ["instagram", "youtube", "kick", "twitch", "x", "tiktok"].filter(k => isProfile(k, CONFIG.socials[k])).map(k => CONFIG.socials[k].trim());
   if (sameAs.length) {
     const ld = document.getElementById("structured-data");
     try {
@@ -424,12 +425,13 @@ const CONFIG = {
     } catch (err) { console.warn("Structured data could not be updated", err); }
   }
 
-  /* footer + "More on" lists show configured profiles only; the hero row always shows all five */
+  /* footer + "More on" lists show configured profiles only; the hero row always shows all six */
   const configured = SOCIALS.filter(([k]) => isProfile(k, CONFIG.socials[k]));
   const socialHTML = configured.map(([k, name]) =>
     `<li><a class="ulink" href="${esc(CONFIG.socials[k].trim())}" target="_blank" rel="noopener noreferrer" aria-label="Zain on ${name} (opens in a new tab)">${name}</a></li>`).join("");
   // Simple Icons brand marks (CC0)
   const ICONS = {
+    twitch: "M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z",
     kick: "M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z",
     youtube: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
     x: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
