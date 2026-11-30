@@ -167,6 +167,10 @@ img{display:block;max-width:100%}
 .about-body{grid-column:6/span 6}
 .about-body .lead{font-size:clamp(23px,1.5vw + 13px,38px);line-height:1.25;font-weight:500;letter-spacing:-.015em;max-width:20em}
 .about-body .second{margin-top:1.4em;max-width:30em;color:rgba(255,255,255,.76);font-size:clamp(17px,.6vw + 13px,21px)}
+.about-body .quote{margin:clamp(22px,2vw,40px) 0 0;padding-top:clamp(12px,1vw,18px);border-top:3px solid var(--cobalt);max-width:14em}
+.about-body .second+.second{margin-top:.7em}
+.about-body .quote blockquote{margin:0}
+.about-body .quote p{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:var(--display-track);font-size:clamp(28px,1.8vw + 16px,50px);line-height:.95}
 
 /* ---------- Work with me ---------- */
 .work{background:var(--work-bg);color:var(--work-fg);padding:clamp(96px,12vw,180px) 0 clamp(100px,13vw,190px);overflow:hidden}
@@ -296,8 +300,10 @@ img{display:block;max-width:100%}
     <h2 class="about-head display" id="about-h">Zain — I stream.</h2>
     <div class="about-grid">
       <div class="about-body">
-        <p class="lead rv">Zain Noor is a Pakistani streamer and creator sharing his life through IRL streams, fitness, and everyday experiences.</p>
-        <p class="second rv">Outside of streaming, he spends his time training, practicing MMA, running, hiking, and reading nonfiction. His content follows his interests, experiences, and the things he chooses to pursue along the way.</p>
+        <p class="lead rv">Zain Noor, a Pakistani streamer and creator.</p>
+        <p class="second rv">I’ve wanted to create content for as long as I can remember. Not just to make videos, but to create something of my own. Something that feels real, tells stories, captures experiences, and maybe makes someone feel something along the way.</p>
+        <p class="second rv">In a way, I’m doing this for the kid who dreamed of doing it all along.</p>
+        <figure class="quote rv"><blockquote><p>“Aiming for the stars.”</p></blockquote></figure>
       </div>
     </div>
   </section>
